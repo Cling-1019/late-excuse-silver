@@ -1,14 +1,19 @@
-"""The funniest one-line excuse for being late (<=140 chars)."""
+"""One believable, funny line for being late."""
+
 import os
 
-LINE = "Running late — my keys were hiding in yesterday's coat, which was hiding from Monday too."
+LINE = (
+    "Sorry I'm late — my bus driver saw a dog in a sweater, and legally "
+    "we all had to take a respectful moment."
+)
 
 
 def main() -> None:
     out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(LINE + "\n")
+    print(LINE)
 
 
 if __name__ == "__main__":
